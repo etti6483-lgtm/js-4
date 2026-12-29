@@ -15,6 +15,17 @@ class GameInfo {
   isFromLesson(lesson) {
     return this.lesson === lesson;
   }
+    card() {
+    return `
+      <div class="game-card">
+        <div class="game-icon">${this.emoji}</div>
+        <h2>${this.title}</h2>
+        <span class="badge">שיעור ${this.lesson}</span>
+        <span class="date">נוסף ב-${this.addedAt.toLocaleDateString("he-IL")}</span>
+        <a class="play" href="${this.link}">למשחק</a>
+      </div>
+    `;
+  }
 }
 
 const test = new GameInfo("איש תלוי", "🔤", 3, "#");
