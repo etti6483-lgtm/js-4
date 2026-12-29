@@ -75,3 +75,20 @@ function showLesson(n) {
 }
 
 showLesson(ALL_LESSONS);
+const JSON_SPACES = 2;
+
+// אובייקטים לטקסט
+const text = JSON.stringify(catalog, null, JSON_SPACES);
+console.log(text);
+
+// טקסט בחזרה לאובייקטים
+const data = JSON.parse(text);
+console.log(data[0].title);
+console.log(typeof data[0].addedAt);
+// התאריך הפך למחרוזת, כי ב-JSON אין סוג של תאריך
+
+// data[0].describe();
+// לא עובד, כי JSON שומר רק נתונים ולא מתודות
+
+const first = new GameInfo(data[0].title, data[0].emoji, data[0].lesson, data[0].link);
+console.log(first.describe());
